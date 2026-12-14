@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rappi | Availability Dashboard</title>
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Librería para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Librería para leer archivos CSV -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <!-- Nuestro JavaScript -->
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Rappi Availability</h1>
+            <p>Panel de monitoreo de tiendas visibles</p>
+        </div>
+
+        <span class="status">● Sistema de análisis</span>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Dashboard de disponibilidad</h2>
+            <p>
+                Análisis histórico de la métrica
+                synthetic_monitoring_visible_stores.
+            </p>
+        </section>
+
+        <!-- Filtros -->
+        <section class="filters">
+            <div>
+                <label for="startDate">Fecha inicial</label>
+                <input type="date" id="startDate">
+            </div>
+
+            <div>
+                <label for="endDate">Fecha final</label>
+                <input type="date" id="endDate">
+            </div>
+
+            <button id="filterButton">Aplicar filtros</button>
+            <button id="resetButton">Limpiar</button>
+        </section>
+
+        <!-- Indicadores -->
+        <section class="metrics">
+
+            <article class="metric-card">
+                <p>Último valor registrado</p>
+                <h2 id="latestValue">--</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>Promedio</p>
+                <h2 id="averageValue">--</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>Valor máximo</p>
+                <h2 id="maxValue">--</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>Valor mínimo</p>
+                <h2 id="minValue">--</h2>
+            </article>
+
+        </section>
+
+        <!-- Gráfico -->
+        <section class="panel">
+            <h2>Evolución histórica</h2>
+            <p>Comportamiento de tiendas visibles a través del tiempo.</p>
+
+            <div class="chart-container">
+                <canvas id="availabilityChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Tabla -->
+        <section class="panel">
+            <h2>Registros históricos</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha y hora</th>
+                            <th>Tiendas visibles</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dataTable">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="recordCount">Cargando registros...</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Rappi Engineering | AI-Powered Dashboard</p>
+    </footer>
+
+</body>
+</html>
