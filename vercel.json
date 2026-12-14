@@ -2,7 +2,7 @@
 {
   "functions": {
     "server.js": {
-      "includeFiles": "data/**"
+      "includeFiles": "{data/**,public/**}"
     }
   }
 }
