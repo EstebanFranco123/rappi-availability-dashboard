@@ -1,4 +1,7 @@
 
+/* ==========================================
+   ESTILOS GENERALES
+========================================== */
 
 * {
     margin: 0;
@@ -13,8 +16,9 @@ body {
     line-height: 1.6;
 }
 
-
-
+/* ==========================================
+   ENCABEZADO
+========================================== */
 
 .header {
     background-color: #ffffff;
@@ -44,8 +48,9 @@ body {
     font-weight: bold;
 }
 
-
-
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+========================================== */
 
 .container {
     width: 90%;
@@ -66,8 +71,9 @@ body {
     color: #777777;
 }
 
-
-
+/* ==========================================
+   FILTROS
+========================================== */
 
 .filters {
     background-color: #ffffff;
@@ -118,8 +124,9 @@ body {
     color: #333333;
 }
 
-
-
+/* ==========================================
+   INDICADORES
+========================================== */
 
 .metrics {
     display: grid;
@@ -147,8 +154,9 @@ body {
     color: #ff441f;
 }
 
-
-
+/* ==========================================
+   PANELES
+========================================== */
 
 .panel {
     background-color: #ffffff;
@@ -169,7 +177,9 @@ body {
     font-size: 14px;
 }
 
-
+/* ==========================================
+   GRÁFICO
+========================================== */
 
 .chart-container {
     position: relative;
@@ -178,8 +188,9 @@ body {
     margin-top: 25px;
 }
 
-
-
+/* ==========================================
+   TABLA
+========================================== */
 
 .table-container {
     overflow-x: auto;
@@ -212,6 +223,177 @@ tbody tr:hover {
 
 #recordCount {
     margin-top: 15px;
+}
+
+/* ==========================================
+   ASISTENTE DE INTELIGENCIA ARTIFICIAL
+========================================== */
+
+.ai-panel {
+    border-top: 4px solid #ff441f;
+}
+
+.ai-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.ai-heading h2 {
+    font-size: 22px;
+}
+
+.ai-heading p {
+    color: #777777;
+    font-size: 14px;
+}
+
+.ai-status {
+    color: #16834a;
+    background-color: #e8f7ee;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.ai-suggestions {
+    margin-bottom: 20px;
+}
+
+.ai-suggestions p {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.suggestion-btn {
+    background-color: #fff2ee;
+    color: #e63816;
+    border: 1px solid #ffd5ca;
+    padding: 9px 13px;
+    border-radius: 20px;
+    margin: 4px 5px 4px 0;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.suggestion-btn:hover {
+    background-color: #ff441f;
+    color: white;
+}
+
+/* Conversación */
+
+.chat-messages {
+    background-color: #f8f9fc;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 220px;
+    max-height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chat-welcome {
+    color: #555555;
+    font-size: 14px;
+}
+
+.chat-welcome strong {
+    color: #252525;
+}
+
+.chat-welcome p {
+    margin-top: 5px;
+}
+
+/* Mensajes */
+
+.chat-message {
+    max-width: 85%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.chat-message strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+.chat-message p {
+    white-space: pre-wrap;
+}
+
+.chat-message.user {
+    align-self: flex-end;
+    background-color: #ff441f;
+    color: white;
+    border-bottom-right-radius: 3px;
+}
+
+.chat-message.assistant {
+    align-self: flex-start;
+    background-color: white;
+    color: #333333;
+    border: 1px solid #eeeeee;
+    border-bottom-left-radius: 3px;
+}
+
+/* Formulario 
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.chat-form input:focus {
+    border-color: #ff441f;
+}
+
+.chat-form button {
+    padding: 12px 24px;
+    background-color: #ff441f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.chat-form button:hover {
+    background-color: #e63816;
+}
+
+.chat-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ai-disclaimer {
+    margin-top: 12px;
+    color: #999999;
+    font-size: 12px;
 }
 
 
@@ -261,6 +443,18 @@ footer {
 
     .chart-container {
         height: 280px;
+    }
+
+    .chat-form {
+        flex-direction: column;
+    }
+
+    .chat-form button {
+        width: 100%;
+    }
+
+    .chat-message {
+        max-width: 100%;
     }
 
 }

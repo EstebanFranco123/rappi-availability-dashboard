@@ -7,16 +7,11 @@
 
     <title>Rappi | Availability Dashboard</title>
 
-    <!-- Estilos propios -->
     <link rel="stylesheet" href="styles.css">
 
-    <!-- Librería para gráficos -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- Librería para leer archivos CSV -->
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
-    <!-- Nuestro JavaScript -->
     <script src="app.js" defer></script>
 </head>
 
@@ -105,12 +100,82 @@
                         </tr>
                     </thead>
 
-                    <tbody id="dataTable">
-                    </tbody>
+                    <tbody id="dataTable"></tbody>
                 </table>
             </div>
 
             <p id="recordCount">Cargando registros...</p>
+        </section>
+
+        <!-- Asistente de inteligencia artificial -->
+        <section class="panel ai-panel">
+
+            <div class="ai-heading">
+                <div>
+                    <h2>Asistente de IA</h2>
+                    <p>
+                        Consulta y analiza los datos de disponibilidad
+                        utilizando inteligencia artificial.
+                    </p>
+                </div>
+
+                <span class="ai-status">● Gemini conectado</span>
+            </div>
+
+            <div class="ai-suggestions">
+                <p><strong>Prueba algunas preguntas:</strong></p>
+
+                <button type="button" class="suggestion-btn"
+                    data-question="¿Cuál es el promedio de tiendas visibles?">
+                    Promedio de tiendas
+                </button>
+
+                <button type="button" class="suggestion-btn"
+                    data-question="¿Cuál fue el máximo de tiendas visibles?">
+                    Máximo registrado
+                </button>
+
+                <button type="button" class="suggestion-btn"
+                    data-question="¿Cómo evolucionó la disponibilidad?">
+                    Evolución de disponibilidad
+                </button>
+            </div>
+
+            <div
+                id="chatMessages"
+                class="chat-messages"
+                aria-live="polite"
+            >
+                <div class="chat-welcome">
+                    <strong>¡Hola! Soy tu asistente de análisis.</strong>
+                    <p>
+                        Puedes preguntarme sobre las estadísticas
+                        del archivo de disponibilidad de Rappi.
+                    </p>
+                </div>
+            </div>
+
+            <form id="chatForm" class="chat-form">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Escribe tu pregunta sobre los datos..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="sendChatButton">
+                    Enviar
+                </button>
+
+            </form>
+
+            <p class="ai-disclaimer">
+                Las respuestas se generan utilizando las estadísticas
+                disponibles del dataset.
+            </p>
+
         </section>
 
     </main>

@@ -1,32 +1,22 @@
-// Almacenamiento de datos
-
+//almacenamiento de datos
 let allData = [];
-
 let filteredData = [];
-
-
 let availabilityChart = null;
 
-//funciones de lectura de archivo csv
-
+//lectura del archivo csv
 function loadData() {
 
     Papa.parse("data/rappi_availability_combined.csv", {
 
         download: true,
-
         header: true,
-
         dynamicTyping: true,
-
         skipEmptyLines: true,
 
         complete: function(results) {
 
-            // Guardamos los registros obtenidos.
             allData = results.data;
 
-            // Eliminamos registros que no tengan información válida.
             allData = allData.filter(row =>
                 row.timestamp &&
                 row.visible_stores !== null &&
@@ -35,7 +25,6 @@ function loadData() {
                 !Number.isNaN(Date.parse(row.timestamp))
             );
 
-            // Ordenamos los registros cronológicamente.
             allData.sort((a, b) =>
                 new Date(a.timestamp) - new Date(b.timestamp)
             );
@@ -49,46 +38,37 @@ function loadData() {
 
         error: function(error) {
 
-    console.error("Error leyendo el CSV:", error);
+            console.error("Error leyendo el CSV:", error);
 
-    alert("Error al cargar el archivo. Revisa la consola.");
+            alert("Error al cargar el archivo. Revisa la consola.");
 
-    document.getElementById("recordCount").textContent =
-        "Error al cargar el CSV. Revisa la consola del navegador.";
-}
+            document.getElementById("recordCount").textContent =
+                "Error al cargar el CSV. Revisa la consola del navegador.";
+        }
 
     });
 
 }
 
-// calculo de las metricas
+//Calculo de metricas
 
 function calculateMetrics(data) {
 
-    // Evitamos calcular sobre un conjunto vacío.
     if (data.length === 0) {
         return null;
     }
 
-    // Obtenemos los valores numéricos.
     const values = data.map(row =>
         Number(row.visible_stores)
     );
 
-    // Calculamos el promedio.
     const average = values.reduce(
         (total, value) => total + value, 0
     ) / values.length;
 
-   const maximum = values.reduce(
-    (max, value) => Math.max(max, value)
-);
+    const maximum = Math.max(...values);
+    const minimum = Math.min(...values);
 
-const minimum = values.reduce(
-    (min, value) => Math.min(min, value)
-);
-
-    // Obtenemos el último registro.
     const latest = data[data.length - 1];
 
     return {
@@ -100,14 +80,12 @@ const minimum = values.reduce(
 
 }
 
-
-// Actualizacion de tarjetas
+//Actualizacion de metricas
 
 function updateMetrics(data) {
 
     const metrics = calculateMetrics(data);
 
-    // Si no existen datos, mostramos guiones.
     if (!metrics) {
 
         document.getElementById("latestValue").textContent = "--";
@@ -118,13 +96,11 @@ function updateMetrics(data) {
         return;
     }
 
-    // Formateamos los números.
     const formatNumber = value =>
         new Intl.NumberFormat("es-CO", {
             maximumFractionDigits: 2
         }).format(value);
 
-    // Actualizamos el contenido HTML.
     document.getElementById("latestValue").textContent =
         formatNumber(metrics.latest);
 
@@ -138,13 +114,12 @@ function updateMetrics(data) {
         formatNumber(metrics.minimum);
 }
 
-// Creacion del grafico
+//Creacion del grafico
 
 function updateChart(data) {
 
     const canvas = document.getElementById("availabilityChart");
 
-    // Reducimos los puntos mostrados para mejorar rendimiento.
     const maxPoints = 1200;
 
     const interval = Math.max(
@@ -164,7 +139,6 @@ function updateChart(data) {
         Number(row.visible_stores)
     );
 
-    // Si ya existe un gráfico, lo destruimos antes de crear otro.
     if (availabilityChart) {
         availabilityChart.destroy();
     }
@@ -184,11 +158,8 @@ function updateChart(data) {
                 backgroundColor: "rgba(255, 68, 31, 0.10)",
 
                 borderWidth: 2,
-
                 pointRadius: 0,
-
                 fill: true,
-
                 tension: 0.2
             }]
         },
@@ -196,7 +167,6 @@ function updateChart(data) {
         options: {
 
             responsive: true,
-
             maintainAspectRatio: false,
 
             interaction: {
@@ -228,17 +198,14 @@ function updateChart(data) {
 
 }
 
-
-// Actualizacion de nuetra tabla 
+// Actualizacion de la tabla
 
 function updateTable(data) {
 
     const tableBody = document.getElementById("dataTable");
 
-    // Limpiamos el contenido anterior.
     tableBody.innerHTML = "";
 
-    // Seleccionamos los últimos 100 registros.
     const recentRecords = data.slice(-100).reverse();
 
     recentRecords.forEach(row => {
@@ -268,17 +235,11 @@ function updateTable(data) {
 
 }
 
-
-// Filtrar registros
-
-
+//Filros por fecha
 function applyFilters() {
 
     const startDate = document.getElementById("startDate").value;
     const endDate = document.getElementById("endDate").value;
-
-    console.log("Fecha inicial:", startDate);
-    console.log("Fecha final:", endDate);
 
     if (startDate && endDate && startDate > endDate) {
         alert("La fecha inicial no puede ser posterior a la fecha final.");
@@ -307,27 +268,21 @@ function applyFilters() {
     initializeDashboard();
 }
 
+//Actualizacion del dashboard
 
-
-// Actualizacion de dashboard
 function initializeDashboard() {
 
     updateMetrics(filteredData);
-
     updateChart(filteredData);
-
     updateTable(filteredData);
 
 }
 
+//Botones
 
-// botones
-
-// Botón para aplicar filtros.
 document.getElementById("filterButton")
     .addEventListener("click", applyFilters);
 
-// Botón para limpiar filtros.
 document.getElementById("resetButton")
     .addEventListener("click", function() {
 
@@ -340,6 +295,149 @@ document.getElementById("resetButton")
 
     });
 
+//IA
+
+// Dirección del backend de Node.js.
+const API_URL = "http://localhost:3000/api/chat";
+
+// Elementos del chatbot.
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+const sendChatButton = document.getElementById("sendChatButton");
+
+// Agregar mensajes a la conversación.
+function addChatMessage(message, sender) {
+
+    const messageContainer = document.createElement("div");
+    messageContainer.classList.add("chat-message", sender);
+
+    const senderName = document.createElement("strong");
+
+    senderName.textContent =
+        sender === "user" ? "Tú" : "Gemini";
+
+    const messageText = document.createElement("p");
+
+   
+    messageText.textContent = message;
+
+    messageContainer.appendChild(senderName);
+    messageContainer.appendChild(messageText);
+
+    chatMessages.appendChild(messageContainer);
+
+   
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return messageContainer;
+}
+
+// Enviar pregunta al backend.
+async function sendMessage(message) {
+
+    addChatMessage(message, "user");
+
+    chatInput.value = "";
+    chatInput.disabled = true;
+    sendChatButton.disabled = true;
+    sendChatButton.textContent = "Consultando...";
+
+    const loadingMessage = addChatMessage(
+        "Analizando los datos de disponibilidad...",
+        "assistant"
+    );
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.error || "Error al consultar el asistente."
+            );
+        }
+
+       
+        loadingMessage.remove();
+
+        addChatMessage(
+            result.answer || "No se recibió una respuesta de Gemini.",
+            "assistant"
+        );
+
+        console.log("Fuente de datos:", result.data_source);
+
+    } catch (error) {
+
+        console.error("Error en el chatbot:", error);
+
+        loadingMessage.remove();
+
+        addChatMessage(
+            "No fue posible comunicarse con el asistente. " +
+            "Verifica que el servidor Node.js esté ejecutándose. " +
+            "Detalle: " + error.message,
+            "assistant"
+        );
+
+    } finally {
+
+        chatInput.disabled = false;
+        sendChatButton.disabled = false;
+        sendChatButton.textContent = "Enviar";
+
+        chatInput.focus();
+
+    }
+
+}
+
+
+chatForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+
+    if (!message) {
+        return;
+    }
+
+    sendMessage(message);
+
+});
+
+// Preguntas sugeridas.
+document.querySelectorAll(".suggestion-btn")
+    .forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            const question = this.dataset.question;
+
+            if (question && !chatInput.disabled) {
+                sendMessage(question);
+            }
+
+        });
+
+    });
+
+
 
 loadData();
-

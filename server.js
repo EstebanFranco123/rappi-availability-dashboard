@@ -7,13 +7,13 @@ import { GoogleGenAI } from "@google/genai";
 // Cargar las variables del archivo .env
 dotenv.config();
 
-// Crear la aplicación Express
+
 const app = express();
 
-// Configurar el puerto
+
 const PORT = 3000;
 
-// Configurar Gemini
+
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY
 });
@@ -22,7 +22,7 @@ const ai = new GoogleGenAI({
 app.use(cors());
 app.use(express.json());
 
-// Verificar que el servidor funciona
+
 app.get("/api/health", (req, res) => {
 
     res.json({
@@ -52,34 +52,66 @@ app.get("/api/data/summary", (req, res) => {
 
 });
 // Endpoint para el chatbot
+
 app.post("/api/chat", async (req, res) => {
 
     try {
 
+        // 1. Recibir la pregunta del usuario
         const { message } = req.body;
 
-        // Validar el mensaje recibido
-        if (!message || !message.trim()) {
-
+        if (!message || typeof message !== "string" || !message.trim()) {
             return res.status(400).json({
-                error: "Debes escribir una pregunta."
+                error: "Debes escribir una pregunta válida."
             });
-
         }
 
-        // Enviar la pregunta a Gemini
+      
+        const statistics = getAvailabilitySummary();
+
+        // 3. Crear las instrucciones para Gemini
+        const systemInstruction = `
+            Eres un asistente especializado en analizar
+            datos de disponibilidad de tiendas de Rappi.
+
+            Tu trabajo es responder preguntas utilizando
+            exclusivamente las estadísticas proporcionadas.
+
+            REGLAS:
+
+            1. No inventes cifras ni estadísticas.
+            2. Utiliza los datos proporcionados para responder.
+            3. Si una pregunta no puede responderse con
+               estos datos, indícalo claramente.
+            4. Explica los resultados de manera sencilla.
+            5. Responde siempre en español.
+            6. Diferencia entre promedio, máximo, mínimo
+               y variación.
+            7. No confundas tiendas visibles con pedidos
+               realizados o tiendas existentes.
+
+            ESTADÍSTICAS DEL DATASET:
+
+            ${JSON.stringify(statistics, null, 2)}
+        `;
+
+        // 4. Enviar pregunta e instrucciones a Gemini
         const response = await ai.interactions.create({
 
             model: "gemini-3.8-flash",
+
+            system_instruction: systemInstruction,
 
             input: message
 
         });
 
-        // Devolver la respuesta al usuario
+      
         res.json({
 
-            answer: response.output_text
+            answer: response.output_text,
+
+            data_source: "rappi_availability_combined.csv"
 
         });
 
@@ -88,16 +120,15 @@ app.post("/api/chat", async (req, res) => {
         console.error("Error en Gemini:", error);
 
         res.status(500).json({
-
             error: "No fue posible generar una respuesta."
-
         });
 
     }
 
 });
 
-// Iniciar el servidor
+
+
 app.listen(PORT, () => {
 
     console.log(
