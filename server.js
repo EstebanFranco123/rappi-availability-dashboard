@@ -129,10 +129,14 @@ app.post("/api/chat", async (req, res) => {
 
 
 
-app.listen(PORT, () => {
 
-    console.log(
-        `Servidor ejecutándose en http://localhost:${PORT}`
-    );
+// Mantener el servidor local para desarrollo
+if (process.env.NODE_ENV !== "production") {
+    app.listen(PORT, () => {
+        console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
+    });
+}
 
-});
+// Exportar la aplicación para Vercel
+export default app;
+

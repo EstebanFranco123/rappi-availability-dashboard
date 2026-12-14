@@ -298,7 +298,7 @@ document.getElementById("resetButton")
 //IA
 
 // Dirección del backend de Node.js.
-const API_URL = "http://localhost:3000/api/chat";
+const API_URL = "/api/chat";
 
 // Elementos del chatbot.
 const chatForm = document.getElementById("chatForm");
